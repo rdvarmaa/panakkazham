@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Modal } from 'react-bootstrap';
 import './VideoGallery.css';
 
+// Get base URL for assets
+const baseUrl = import.meta.env.BASE_URL;
+
 function VideoGallery() {
   const [videos, setVideos] = useState([]);
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -13,20 +16,20 @@ function VideoGallery() {
       {
         id: '1',
         name: 'Family Moment 1',
-        url: '/images/albums/Krishnadeepam 2015/V_20150808_201059.mp4',
-        thumbnail: '/images/albums/Krishnadeepam 2015/P_20150808_200952.jpg'
+        url: `${baseUrl}images/albums/Krishnadeepam 2015/V_20150808_201059.mp4`,
+        thumbnail: `${baseUrl}images/albums/Krishnadeepam 2015/P_20150808_200952.jpg`
       },
       {
         id: '2',
         name: 'Family Moment 2',
-        url: '/images/albums/Krishnadeepam 2015/V_20150808_203027.mp4',
-        thumbnail: '/images/albums/Krishnadeepam 2015/P_20150808_203035.jpg'
+        url: `${baseUrl}images/albums/Krishnadeepam 2015/V_20150808_203027.mp4`,
+        thumbnail: `${baseUrl}images/albums/Krishnadeepam 2015/P_20150808_203035.jpg`
       },
       {
         id: '3',
         name: 'Family Moment 3',
-        url: '/images/albums/Krishnadeepam 2015/V_20150809_141243.mp4',
-        thumbnail: '/images/albums/Krishnadeepam 2015/P_20150809_141552.jpg'
+        url: `${baseUrl}images/albums/Krishnadeepam 2015/V_20150809_141243.mp4`,
+        thumbnail: `${baseUrl}images/albums/Krishnadeepam 2015/P_20150809_141552.jpg`
       }
     ];
     setVideos(videoList);
