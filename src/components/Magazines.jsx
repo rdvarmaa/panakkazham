@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { Modal } from 'react-bootstrap';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -9,6 +9,15 @@ import './Magazines.css';
 // Set up PDF.js worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
+// Get base URL for assets
+const baseUrl = import.meta.env.BASE_URL;
+
+// Helper to fix paths for GitHub Pages
+const fixPath = (path) => {
+  if (!path) return path;
+  return path.startsWith('/') ? `${baseUrl}${path.slice(1)}` : path;
+};
+
 function Magazines() {
   const [selectedMagazine, setSelectedMagazine] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -16,6 +25,15 @@ function Magazines() {
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Fix all paths for GitHub Pages
+  const magazines = useMemo(() => {
+    return magazinesData.magazines.map(mag => ({
+      ...mag,
+      cover: fixPath(mag.cover),
+      pdf: fixPath(mag.pdf)
+    }));
+  }, []);
 
   const openMagazine = (magazine) => {
     setSelectedMagazine(magazine);
@@ -66,7 +84,7 @@ function Magazines() {
         </p>
 
         <div className="magazines-grid">
-          {magazinesData.magazines.map((magazine) => (
+          {magazines.map((magazine) => (
             <div
               className="magazine-card"
               key={magazine.id}

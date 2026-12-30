@@ -1,8 +1,18 @@
 // Gallery.jsx - Modern Design
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Modal } from "react-bootstrap";
 import galleryData from "../assets/gallery-data.json";
 import "./Gallery.css";
+
+// Get base URL for assets
+const baseUrl = import.meta.env.BASE_URL;
+
+// Helper to fix image paths for GitHub Pages
+const fixPath = (path) => {
+  if (!path) return path;
+  // Remove leading slash and prepend base URL
+  return path.startsWith('/') ? `${baseUrl}${path.slice(1)}` : path;
+};
 
 // Album cover with fallback
 const AlbumCover = ({ src, name }) => {
@@ -28,7 +38,17 @@ function Gallery() {
   const [showModal, setShowModal] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const albums = galleryData.albums;
+  // Fix all image paths in albums for GitHub Pages
+  const albums = useMemo(() => {
+    return galleryData.albums.map(album => ({
+      ...album,
+      cover: fixPath(album.cover),
+      photos: album.photos.map(photo => ({
+        ...photo,
+        url: fixPath(photo.url)
+      }))
+    }));
+  }, []);
 
   const openAlbum = (album) => {
     setSelectedAlbum(album);
