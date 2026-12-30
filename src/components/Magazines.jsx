@@ -18,6 +18,46 @@ const fixPath = (path) => {
   return path.startsWith('/') ? `${baseUrl}${path.slice(1)}` : path;
 };
 
+// PDF Thumbnail component - renders first page as cover
+function PdfThumbnail({ pdfUrl, year }) {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div className="magazine-cover-placeholder" style={{ display: 'flex' }}>
+        <span className="magazine-icon">📖</span>
+        <span className="magazine-year">{year}</span>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {!isLoaded && (
+        <div className="magazine-cover-placeholder" style={{ display: 'flex' }}>
+          <div className="thumbnail-loading"></div>
+        </div>
+      )}
+      <Document
+        file={pdfUrl}
+        onLoadSuccess={() => setIsLoaded(true)}
+        onLoadError={() => setHasError(true)}
+        loading=""
+        className={`pdf-thumbnail-doc ${isLoaded ? 'loaded' : ''}`}
+      >
+        <Page
+          pageNumber={1}
+          width={280}
+          renderTextLayer={false}
+          renderAnnotationLayer={false}
+          loading=""
+        />
+      </Document>
+    </>
+  );
+}
+
 function Magazines() {
   const [selectedMagazine, setSelectedMagazine] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -91,18 +131,7 @@ function Magazines() {
               onClick={() => openMagazine(magazine)}
             >
               <div className="magazine-cover">
-                <img
-                  src={magazine.cover}
-                  alt={magazine.title}
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="magazine-cover-placeholder">
-                  <span className="magazine-icon">📖</span>
-                  <span className="magazine-year">{magazine.year}</span>
-                </div>
+                <PdfThumbnail pdfUrl={magazine.pdf} year={magazine.year} />
               </div>
               <div className="magazine-info">
                 <h4>{magazine.title}</h4>
