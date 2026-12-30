@@ -1,0 +1,115 @@
+/* DarkModeToggle.css */
+.dark-mode-toggle {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.dark-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  --earth-cream: #1a1a1a;
+  --earth-brown: #e0d5c5;
+}
+
+body.dark-mode #about,
+body.dark-mode #search,
+body.dark-mode #stats {
+  background: #1a1a1a;
+}
+
+body.dark-mode #about h2,
+body.dark-mode #search h2,
+body.dark-mode #stats h2 {
+  color: #e0d5c5;
+}
+
+body.dark-mode #about > .container > .row > div > div {
+  background: #2d2d2d !important;
+  color: #e0d5c5;
+}
+
+body.dark-mode #about p {
+  color: #ccc !important;
+}
+
+body.dark-mode .stat-card {
+  background: #2d2d2d;
+  color: #e0d5c5;
+}
+
+body.dark-mode .stat-label {
+  color: #999;
+}
+
+body.dark-mode .search-box {
+  background: #2d2d2d;
+}
+
+body.dark-mode .search-input {
+  color: #e0d5c5;
+}
+
+body.dark-mode .search-results {
+  background: #2d2d2d;
+}
+
+body.dark-mode .search-result-item {
+  border-color: #3d3d3d;
+}
+
+body.dark-mode .search-result-item:hover {
+  background: #3d3d3d;
+}
+
+body.dark-mode .result-name {
+  color: #e0d5c5;
+}
+
+body.dark-mode #stories {
+  background: #1a1a1a;
+}
+
+body.dark-mode #stories h2 {
+  color: #e0d5c5;
+}
+
+body.dark-mode .story-card {
+  background: #2d2d2d;
+}
+
+body.dark-mode .story-card h4 {
+  color: #e0d5c5;
+}
+
+body.dark-mode .story-card p {
+  color: #999;
+}
+
+body.dark-mode .story-card.add-story {
+  background: rgba(212, 168, 83, 0.1);
+}
+
+body.dark-mode .navbar {
+  background: #1a1a1a !important;
+}
+
+body.dark-mode .dark-mode-toggle {
+  background: #2d2d2d;
+}

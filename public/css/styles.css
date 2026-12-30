@@ -1,0 +1,264 @@
+/* Main Styles - Vibrant Earth Tones Theme */
+
+:root {
+  --primary: #c45c26;
+  --primary-dark: #a04520;
+  --secondary: #2d5a45;
+  --accent: #d4a853;
+  --earth-brown: #5c4033;
+  --earth-light: #f5ebe0;
+  --earth-beige: #ddb892;
+  --earth-cream: #faf6f0;
+  --text-dark: #3d2c1e;
+  --text-light: #6b5344;
+  --gradient-warm: linear-gradient(135deg, #c45c26 0%, #d4a853 100%);
+  --gradient-earth: linear-gradient(135deg, #5c4033 0%, #2d5a45 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background: var(--earth-cream);
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--earth-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--earth-beige);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--earth-brown);
+}
+
+/* Navbar Override */
+.navbar {
+  background: rgba(93, 64, 51, 0.95) !important;
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  margin: 0 8px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* Hero Section */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-earth);
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+#hero h1 {
+  font-size: 3rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+#hero .lead {
+  color: var(--earth-beige);
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+/* Section Styling */
+section {
+  padding: 70px 0;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--gradient-warm);
+  border-radius: 2px;
+}
+
+.text-center h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* About Section */
+#about {
+  background: var(--earth-cream);
+}
+
+#about h2 {
+  color: var(--earth-brown);
+}
+
+#about p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+/* Contact Section */
+#contact {
+  background: var(--gradient-earth) !important;
+  color: white !important;
+}
+
+#contact h2 {
+  color: white;
+}
+
+#contact h2::after {
+  background: var(--accent);
+}
+
+#contact p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+}
+
+#contact a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+#contact a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background: var(--earth-brown) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Badge Override */
+.badge.bg-secondary {
+  background: var(--gradient-warm) !important;
+  font-weight: 500;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+/* Button Overrides */
+.btn-secondary {
+  background: var(--earth-brown) !important;
+  border: none !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--earth-brown) !important;
+  color: var(--earth-brown) !important;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--earth-brown) !important;
+  color: white !important;
+}
+
+/* Card Styling */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #hero h1 {
+    font-size: 2.2rem;
+  }
+
+  section h2 {
+    font-size: 1.8rem;
+  }
+
+  section {
+    padding: 50px 0;
+  }
+}

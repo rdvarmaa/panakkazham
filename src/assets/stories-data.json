@@ -1,0 +1,31 @@
+{
+  "stories": [
+    {
+      "id": "1",
+      "title": "The Origin of Panakkazhathidam",
+      "summary": "How our family name came to be and the history behind it.",
+      "content": "The name Panakkazhathidam carries deep roots in Kerala's rich cultural heritage. Our ancestors established this lineage generations ago, building a legacy of values, traditions, and unity that continues to this day.",
+      "image": "",
+      "date": "",
+      "author": ""
+    },
+    {
+      "id": "2",
+      "title": "Family Traditions",
+      "summary": "The customs and rituals that bind us together.",
+      "content": "From annual gatherings to traditional ceremonies, our family has maintained customs that have been passed down through generations. These traditions remind us of who we are and where we come from.",
+      "image": "",
+      "date": "",
+      "author": ""
+    },
+    {
+      "id": "3",
+      "title": "Krishnadeepam Gatherings",
+      "summary": "The story of our family reunions.",
+      "content": "Krishnadeepam has become a cherished tradition for our family. These gatherings bring together family members from across the country to celebrate our bonds, share memories, and create new ones.",
+      "image": "",
+      "date": "",
+      "author": ""
+    }
+  ]
+}

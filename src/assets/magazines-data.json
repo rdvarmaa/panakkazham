@@ -1,0 +1,20 @@
+{
+  "magazines": [
+    {
+      "id": 1,
+      "title": "Magazine 2017",
+      "year": 2017,
+      "cover": "/images/magazines/2017-cover.jpg",
+      "pdf": "/magazines/Magazine-2017.pdf",
+      "description": "Family magazine edition 2017"
+    },
+    {
+      "id": 2,
+      "title": "Magazine 2025",
+      "year": 2025,
+      "cover": "/images/magazines/2025-cover.jpg",
+      "pdf": "/magazines/Magazine-2025.pdf",
+      "description": "Family magazine edition 2025"
+    }
+  ]
+}

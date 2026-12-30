@@ -1,0 +1,111 @@
+/* Stories.css */
+#stories {
+  background: var(--earth-cream);
+  padding: 70px 0;
+}
+
+#stories h2 {
+  color: var(--earth-brown);
+  margin-bottom: 10px;
+}
+
+.stories-subtitle {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.story-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.story-card.add-story {
+  border-left-color: var(--accent);
+  background: rgba(212, 168, 83, 0.1);
+  cursor: default;
+}
+
+.story-card.add-story:hover {
+  transform: none;
+}
+
+.story-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.story-card h4 {
+  color: var(--earth-brown);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.story-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.read-more {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Modal */
+.story-modal .modal-content {
+  border-radius: 16px;
+  border: none;
+}
+
+.story-modal .modal-header {
+  background: var(--gradient-warm);
+  color: white;
+  border-radius: 16px 16px 0 0;
+}
+
+.story-modal .btn-close {
+  filter: invert(1);
+}
+
+.story-content {
+  padding: 10px;
+  line-height: 1.8;
+  color: var(--earth-brown);
+}
+
+.story-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.story-author {
+  text-align: right;
+  font-style: italic;
+  color: var(--primary);
+  margin-top: 20px;
+}
+
+@media (max-width: 576px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+}

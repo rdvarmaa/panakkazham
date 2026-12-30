@@ -1,0 +1,135 @@
+/* Timeline.css */
+#timeline {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--earth-brown) 100%);
+  padding: 70px 0;
+}
+
+#timeline h2 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.timeline-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 50px;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Center line */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  background: rgba(212, 168, 83, 0.5);
+}
+
+.timeline-item {
+  padding: 20px 0;
+  position: relative;
+  width: 50%;
+}
+
+.timeline-item.left {
+  left: 0;
+  padding-right: 40px;
+}
+
+.timeline-item.right {
+  left: 50%;
+  padding-left: 40px;
+}
+
+/* Circle on the line */
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 30px;
+  border: 3px solid white;
+}
+
+.timeline-item.left::after {
+  right: -8px;
+}
+
+.timeline-item.right::after {
+  left: -8px;
+}
+
+.timeline-content {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+.timeline-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.timeline-year {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--earth-brown);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.timeline-content h4 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.timeline-content p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline-container::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 50px !important;
+    padding-right: 0 !important;
+  }
+
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+  }
+
+  .timeline-item::after {
+    left: 12px !important;
+    right: auto !important;
+  }
+}
