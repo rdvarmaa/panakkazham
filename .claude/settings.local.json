@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(code:*)",
+      "Bash(npm install:*)",
+      "Bash(node scripts/generate-gallery.js:*)",
+      "Bash(node scripts/generate-gallery.cjs:*)",
+      "Bash(curl:*)",
+      "Bash(timeout:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
